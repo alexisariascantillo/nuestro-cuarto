@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro Cuarto — 6 Meses</title>
+  <style>
+    :root {
+      --wall-cream: #e8e0d5;
+      --wall-charcoal: #27292b;
+      --wood-walnut: #6b442a;
+      --wood-dark: #422817;
+      --wood-light: #9e6b43;
+      --floor-oak: #b58963;
+      --bed-navy: #24344d;
+      --lamp-glow: rgba(255, 198, 120, 0.35);
+      --persian-red: #8c2d25;
+      --persian-gold: #c99a45;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: #141312;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* CONTENEDOR PRINCIPAL DEL CUARTO */
+    .viewport {
+      position: relative;
+      width: 1100px;
+      max-width: 96vw;
+      height: 660px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+      border: 6px solid #2b2724;
+      background: var(--wall-cream);
+    }
+
+    /* PISTA DESLIZANTE DE 4 PERSPECTIVAS */
+    .perspectives-track {
+      display: flex;
+      width: 400%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene {
+      position: relative;
+      width: 25%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* SUELO DE MADERA COMÚN */
+    .wood-floor {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 24%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(66, 40, 23, 0.14) 0px,
+          rgba(66, 40, 23, 0.14) 2px,
+          transparent 2px,
+          transparent 95px
+        ),
+        linear-gradient(180deg, #9c724e 0%, #7d5738 100%);
+      border-top: 10px solid #d8cfc2;
+      z-index: 1;
+    }
+
+    /* ALFOMBRA PERSA DETALLADA */
+    .persian-rug {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) perspective(500px) rotateX(28deg);
+      width: 720px;
+      height: 130px;
+      background:
+        radial-gradient(ellipse at center, #1f3247 18%, var(--persian-gold) 20%, var(--persian-red) 24%, var(--persian-red) 72%, #1f3247 75%, var(--persian-gold) 82%),
+        var(--persian-red);
+      border: 6px double var(--persian-gold);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.45);
+      z-index: 2;
+    }
+
+    .persian-rug::before, .persian-rug::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      background: repeating-linear-gradient(0deg, #e6dcc8 0px, #e6dcc8 4px, transparent 4px, transparent 8px);
+    }
+    .persian-rug::before { left: -16px; }
+    .persian-rug::after { right: -16px; }
+
+    /* ELEMENTOS INTERACTIVOS */
+    .interactive {
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .interactive:hover {
+      transform: translateY(-5px) scale(1.03);
+      filter: drop-shadow(0 8px 16px rgba(255, 210, 140, 0.35));
+    }
+
+    /* =========================================
+       PERSPECTIVA 1: CAMA, PÓSTERS DE CINE Y ROMEO
+       ========================================= */
+    .scene-1 {
+      background: linear-gradient(90deg, var(--wall-charcoal) 74%, var(--wall-cream) 74%);
+    }
+
+    .akari-lamp {
+      position: absolute;
+      top: -10px;
+      left: 54%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .akari-cord {
+      width: 3px;
+      height: 45px;
+      background: #111;
+    }
+    .akari-shade {
+      width: 105px;
+      height: 100px;
+      border-radius: 50%;
+      background:
+        repeating-linear-gradient(0deg, rgba(180, 130, 70, 0.18) 0px, rgba(180, 130, 70, 0.18) 2px, transparent 2px, transparent 11px),
+        radial-gradient(circle at 50% 45%, #fff7e6 10%, #ffd996 65%, #e6a85c 100%);
+      box-shadow: 0 0 75px 25px var(--lamp-glow);
+    }
+
+    .bed-shelf {
+      position: absolute;
+      top: 235px;
+      left: 110px;
+      width: 540px;
+      height: 14px;
+      background: linear-gradient(180deg, var(--wood-light), var(--wood-dark));
+      border-radius: 3px;
+      box-shadow: 0 8px 14px rgba(0,0,0,0.45);
+      z-index: 4;
+    }
+
+    .movie-posters-group {
+      position: absolute;
+      top: 68px;
+      left: 175px;
+      display: flex;
+      gap: 20px;
+      z-index: 3;
+    }
+
+    .cinema-frame {
+      width: 120px;
+      height: 162px;
+      background: #141414;
+      padding: 6px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.55);
+      border: 2px solid #0a0a0a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cinema-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shelf-plant {
+      position: absolute;
+      top: -34px;
+      left: 18px;
+      width: 32px;
+      height: 34px;
+      background: #b56547;
+      border-radius: 4px 4px 10px 10px;
+    }
+    .shelf-plant::before {
+      content: "🌿";
+      position: absolute;
+      top: -22px;
+      left: -4px;
+      font-size: 28px;
+    }
+
+    .bed-container {
+      position: absolute;
+      bottom: 85px;
+      left: 140px;
+      width: 480px;
+      height: 220px;
+      z-index: 5;
+    }
+
+    .bed-headboard {
+      position: absolute;
+      top: 0;
+      left: 15px;
+      width: 450px;
+      height: 115px;
+      background: linear-gradient(180deg, var(--wood-walnut), var(--wood-dark));
+      border-radius: 10px 10px 0 0;
+      border: 3px solid #362011;
+    }
+
+    .pillows-row {
+      position: absolute;
+      top: 48px;
+      left: 42px;
+      display: flex;
+      gap: 16px;
+      z-index: 2;
+    }
+
+    .pillow-lg {
+      width: 190px;
+      height: 58px;
+      background: linear-gradient(180deg, #4b5d75, #344357);
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .pillow-accent {
+      position: absolute;
+      top: 66px;
+      left: 175px;
+      width: 130px;
+      height: 44px;
+      background: #e6dfd3;
+      border-radius: 12px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.25);
+      z-index: 3;
+    }
+
+    /* PELUCHES EN LA MITAD DE LA CAMA */
+    .plushies-duo {
+      position: absolute;
+      top: 32px;
+      left: 185px;
+      width: 115px;
+      height: 62px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      z-index: 4;
+    }
+
+    .teddy-bear {
+      position: relative;
+      width: 44px;
+      height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .teddy-head {
+      width: 30px;
+      height: 27px;
+      background: radial-gradient(circle at 40% 35%, #b87b48, #8a5328);
+      border-radius: 50%;
+      position: relative;
+      z-index: 2;
+    }
+    .teddy-ear-l, .teddy-ear-r {
+      position: absolute;
+      top: -4px;
+      width: 11px;
+      height: 11px;
+      background: #8a5328;
+      border-radius: 50%;
+      border: 2px solid #d9a77c;
+    }
+    .teddy-ear-l { left: -2px; }
+    .teddy-ear-r { right: -2px; }
+    .teddy-snout {
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 10px;
+      background: #e6c39c;
+      border-radius: 50%;
+    }
+    .teddy-snout::after {
+      content: "";
+      display: block;
+      width: 5px;
+      height: 4px;
+      background: #2b180c;
+      border-radius: 50%;
+      margin: 2px auto 0;
+    }
+    .teddy-eye-l, .teddy-eye-r {
+      position: absolute;
+      top: 10px;
+      width: 4px;
+      height: 4px;
+      background: #1a110b;
+      border-radius: 50%;
+    }
+    .teddy-eye-l { left: 7px; }
+    .teddy-eye-r { right: 7px; }
+    .teddy-body {
+      width: 34px;
+      height: 30px;
+      margin-top: -4px;
+      background: radial-gradient(circle at 50% 50%, #d9a77c 35%, #8a5328 38%);
+      border-radius: 16px 16px 10px 10px;
+      position: relative;
+    }
+    .teddy-bow {
+      position: absolute;
+      top: 1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 5px;
+      background: #b8332a;
+      border-radius: 2px;
+    }
+
+    .sloth-plush {
+      position: relative;
+      width: 44px;
+      height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .sloth-head {
+      width: 32px;
+      height: 26px;
+      background: #9e8e7e;
+      border-radius: 16px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sloth-face {
+      width: 24px;
+      height: 18px;
+      background: #efe6d8;
+      border-radius: 12px;
+      position: relative;
+    }
+    .sloth-patch-l, .sloth-patch-r {
+      position: absolute;
+      top: 4px;
+      width: 8px;
+      height: 6px;
+      background: #5c4d40;
+      border-radius: 6px;
+    }
+    .sloth-patch-l { left: 2px; transform: rotate(18deg); }
+    .sloth-patch-r { right: 2px; transform: rotate(-18deg); }
+    .sloth-patch-l::after, .sloth-patch-r::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      width: 3px;
+      height: 3px;
+      background: #111;
+      border-radius: 50%;
+    }
+    .sloth-nose {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 4px;
+      background: #2e241d;
+      border-radius: 50%;
+    }
+    .sloth-body {
+      width: 34px;
+      height: 28px;
+      margin-top: -4px;
+      background: #877768;
+      border-radius: 14px 14px 10px 10px;
+      position: relative;
+    }
+    .sloth-arm-l, .sloth-arm-r {
+      position: absolute;
+      top: 4px;
+      width: 8px;
+      height: 20px;
+      background: #6e5f52;
+      border-radius: 6px;
+    }
+    .sloth-arm-l { left: -3px; transform: rotate(15deg); }
+    .sloth-arm-r { right: -3px; transform: rotate(-15deg); }
+
+    .duvet-navy {
+      position: absolute;
+      top: 92px;
+      left: 12px;
+      width: 456px;
+      height: 108px;
+      background:
+        radial-gradient(circle at 25% 30%, rgba(255,255,255,0.08), transparent 45%),
+        radial-gradient(circle at 75% 60%, rgba(0,0,0,0.25), transparent 50%),
+        linear-gradient(180deg, #2d4263 0%, #1b283d 100%);
+      border-radius: 14px 14px 8px 8px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.45);
+      z-index: 4;
+    }
+
+    .duvet-fold {
+      position: absolute;
+      top: 90px;
+      left: 14px;
+      width: 452px;
+      height: 22px;
+      background: repeating-linear-gradient(90deg, #dcd6ca 0px, #dcd6ca 4px, #3b495c 4px, #3b495c 7px);
+      border-radius: 8px 8px 2px 2px;
+      z-index: 5;
+    }
+
+    .bed-platform {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 480px;
+      height: 26px;
+      background: linear-gradient(180deg, var(--wood-light), var(--wood-dark));
+      border-radius: 6px;
+      box-shadow: 0 12px 20px rgba(0,0,0,0.5);
+      z-index: 6;
+    }
+
+    .nightstand {
+      position: absolute;
+      bottom: 92px;
+      left: 645px;
+      width: 95px;
+      height: 95px;
+      background: var(--wood-walnut);
+      border-radius: 6px;
+      border-top: 6px solid var(--wood-light);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.35);
+      z-index: 5;
+    }
+
+    .mushroom-lamp {
+      position: absolute;
+      top: -48px;
+      left: 22px;
+      width: 50px;
+      height: 48px;
+    }
+    .mushroom-cap {
+      width: 50px;
+      height: 26px;
+      background: radial-gradient(circle at 50% 30%, #ff8c5a, #d9381e);
+      border-radius: 25px 25px 6px 6px;
+      box-shadow: 0 0 30px 10px rgba(255, 95, 45, 0.55);
+    }
+    .mushroom-stem {
+      width: 18px;
+      height: 22px;
+      background: #e0472b;
+      margin: 0 auto;
+      border-radius: 0 0 6px 6px;
+    }
+
+    /* CUADRO DE ROMEO */
+    .pug-frame {
+      position: absolute;
+      top: 135px;
+      right: 52px;
+      width: 155px;
+      height: 195px;
+      background: linear-gradient(135deg, #b88c4a, #785522);
+      padding: 11px;
+      border-radius: 4px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.28);
+      z-index: 4;
+    }
+
+    .pug-canvas {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 40%, #dfd5c5, #b5a690);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 2px solid #593e18;
+    }
+
+    .pug-head {
+      width: 74px;
+      height: 68px;
+      background: #d6bc94;
+      border-radius: 32px 32px 26px 26px;
+      position: relative;
+      box-shadow: inset 0 -6px 10px rgba(90, 65, 35, 0.35);
+    }
+    .pug-ear-l, .pug-ear-r {
+      position: absolute;
+      top: -2px;
+      width: 24px;
+      height: 30px;
+      background: #2b2420;
+      border-radius: 12px 4px 14px 4px;
+    }
+    .pug-ear-l { left: -6px; transform: rotate(18deg); }
+    .pug-ear-r { right: -6px; transform: rotate(-18deg) scaleX(-1); }
+
+    .pug-muzzle {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 28px;
+      background: #2e2622;
+      border-radius: 16px;
+    }
+    .pug-nose {
+      width: 14px;
+      height: 9px;
+      background: #111;
+      border-radius: 50%;
+      margin: 4px auto 0;
+    }
+    .pug-eye-l, .pug-eye-r {
+      position: absolute;
+      top: 22px;
+      width: 13px;
+      height: 13px;
+      background: #171210;
+      border-radius: 50%;
+    }
+    .pug-eye-l::after, .pug-eye-r::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      width: 4px;
+      height: 4px;
+      background: #fff;
+      border-radius: 50%;
+    }
+    .pug-eye-l { left: 13px; }
+    .pug-eye-r { right: 13px; }
+
+    .pug-tag {
+      margin-top: 10px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #4a3723;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* =========================================
+       PERSPECTIVA 2: VINILOS, TOCADISCOS Y BANDAS SONORAS
+       ========================================= */
+    .scene-2 {
+      background: linear-gradient(180deg, #ede6dc 0%, #dcd2c4 100%);
+    }
+
+    .soundtrack-rack {
+      position: absolute;
+      top: 62px;
+      left: 65px;
+      width: 130px;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      z-index: 4;
+    }
+
+    .soundtrack-item {
+      width: 118px;
+      height: 118px;
+      margin-bottom: -32px;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.28), 0 6px 14px rgba(0,0,0,0.35);
+      border: 2px solid #2b2724;
+      background: #1c1a18;
+      position: relative;
+      transition: transform 0.28s ease, z-index 0s;
+    }
+
+    .soundtrack-item:hover {
+      transform: translateY(-14px) scale(1.06);
+      z-index: 15;
+    }
+
+    .soundtrack-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .vinyl-wall {
+      position: absolute;
+      top: 55px;
+      left: 255px;
+      width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      z-index: 4;
+    }
+
+    .vinyl-shelf-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      padding: 0 14px 4px;
+      border-bottom: 11px solid var(--wood-walnut);
+      box-shadow: 0 8px 12px -6px rgba(0,0,0,0.45);
+    }
+
+    .album-sleeve {
+      width: 108px;
+      height: 108px;
+      border-radius: 3px;
+      position: relative;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+      background: #1a1a1a;
+      overflow: visible;
+    }
+
+    .album-sleeve img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 3px;
+      position: relative;
+      z-index: 2;
+      display: block;
+    }
+
+    .album-sleeve::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      right: 6px;
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #e06d53 18%, #111 21%, #262626 48%, #111 52%, #1f1f1f 100%);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      z-index: 1;
+      opacity: 0;
+    }
+    .album-sleeve:hover::before {
+      transform: translateX(34px) rotate(90deg);
+      opacity: 1;
+    }
+
+    .credenza {
+      position: absolute;
+      bottom: 88px;
+      left: 255px;
+      width: 560px;
+      height: 135px;
+      background: linear-gradient(180deg, var(--wood-walnut), var(--wood-dark));
+      border-radius: 6px;
+      border-top: 8px solid var(--wood-light);
+      box-shadow: 0 16px 28px rgba(0,0,0,0.45);
+      display: flex;
+      justify-content: space-between;
+      padding: 14px;
+      z-index: 5;
+    }
+
+    .credenza-slats {
+      width: 30%;
+      height: 100%;
+      background: repeating-linear-gradient(90deg, #4f311c 0px, #4f311c 6px, #2b190d 6px, #2b190d 9px);
+      border-radius: 3px;
+    }
+
+    .credenza-center {
+      width: 34%;
+      height: 100%;
+      background: #24160c;
+      border-radius: 3px;
+      padding: 6px;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+    }
+    .spine {
+      flex: 1;
+      height: 85%;
+      border-radius: 1px;
+    }
+
+    .turntable {
+      position: absolute;
+      top: -36px;
+      left: 75px;
+      width: 145px;
+      height: 36px;
+      background: #2c2c2e;
+      border-radius: 4px;
+      border-bottom: 5px solid #8c5832;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.35);
+    }
+    .turntable-platter {
+      position: absolute;
+      top: -6px;
+      left: 18px;
+      width: 82px;
+      height: 8px;
+      background: #111;
+      border-radius: 50%;
+    }
+    .turntable-arm {
+      position: absolute;
+      top: -12px;
+      right: 22px;
+      width: 36px;
+      height: 3px;
+      background: silver;
+      transform: rotate(-18deg);
+    }
+
+    .brass-lamp {
+      position: absolute;
+      top: -58px;
+      right: 75px;
+      width: 58px;
+      height: 58px;
+    }
+    .brass-dome {
+      width: 58px;
+      height: 28px;
+      background: linear-gradient(90deg, #9c7a3c, #edd08c, #8a682c);
+      border-radius: 30px 30px 4px 4px;
+      box-shadow: 0 10px 25px rgba(255, 215, 130, 0.5);
+    }
+    .brass-pole {
+      width: 6px;
+      height: 30px;
+      background: #b5924c;
+      margin: 0 auto;
+    }
+
+    .tennis-wall-decor {
+      position: absolute;
+      top: 95px;
+      right: 75px;
+      width: 130px;
+      height: 150px;
+      z-index: 4;
+    }
+    .racket {
+      position: absolute;
+      width: 56px;
+      height: 135px;
+    }
+    .racket-head {
+      width: 56px;
+      height: 76px;
+      border: 6px solid #7d4e2d;
+      border-radius: 50%;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.45) 0px, rgba(255,255,255,0.45) 1px, transparent 1px, transparent 7px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.45) 0px, rgba(255,255,255,0.45) 1px, transparent 1px, transparent 7px);
+    }
+    .racket-handle {
+      width: 10px;
+      height: 58px;
+      background: #2b2b2b;
+      margin: -2px auto 0;
+      border-radius: 2px;
+    }
+    .racket-1 { left: 18px; transform: rotate(-28deg); }
+    .racket-2 { right: 18px; transform: rotate(28deg); }
+
+    /* =========================================
+       PERSPECTIVA 3: ESCRITORIO, BALLET, TENIS Y CUADROS
+       ========================================= */
+    .scene-3 {
+      background: linear-gradient(180deg, #ebe3d8 0%, #dcd3c6 100%);
+    }
+
+    .tall-window {
+      position: absolute;
+      top: 45px;
+      left: 55px;
+      width: 210px;
+      height: 390px;
+      background: linear-gradient(180deg, #dcebf2 0%, #f7efe1 100%);
+      border: 12px solid #f7f4ef;
+      box-shadow: inset 0 0 25px rgba(0,0,0,0.12), 0 8px 20px rgba(0,0,0,0.12);
+      z-index: 2;
+    }
+    .tall-window::before {
+      content: "";
+      position: absolute;
+      top: 48%;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: #f7f4ef;
+    }
+
+    .study-desk {
+      position: absolute;
+      bottom: 88px;
+      left: 185px;
+      width: 390px;
+      height: 175px;
+      z-index: 5;
+    }
+    .study-top {
+      width: 100%;
+      height: 16px;
+      background: linear-gradient(180deg, var(--wood-light), var(--wood-walnut));
+      border-radius: 4px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    }
+    .study-leg {
+      position: absolute;
+      top: 16px;
+      width: 16px;
+      height: 159px;
+      background: var(--wood-dark);
+    }
+
+    .imac {
+      position: absolute;
+      top: -128px;
+      left: 115px;
+      width: 165px;
+      height: 105px;
+      background: #141414;
+      border: 6px solid #222;
+      border-bottom: 18px solid #d4d4d8;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.28);
+    }
+    .imac-stand {
+      position: absolute;
+      top: -23px;
+      left: 180px;
+      width: 34px;
+      height: 23px;
+      background: linear-gradient(90deg, #b4b4bb, #e4e4e7, #a1a1aa);
+    }
+
+    .desk-album {
+      position: absolute;
+      top: -20px;
+      left: 24px;
+      width: 76px;
+      height: 20px;
+      background: #8c2d25;
+      border-top: 4px solid #c99a45;
+      border-radius: 3px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .desk-album::after {
+      content: "ÁLBUM";
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #f5d08a;
+    }
+
+    .corner-shelves {
+      position: absolute;
+      top: 90px;
+      left: 410px;
+      width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 65px;
+      z-index: 4;
+    }
+    .c-shelf {
+      width: 100%;
+      height: 12px;
+      background: var(--wood-walnut);
+      border-radius: 3px;
+      box-shadow: 0 6px 10px rgba(0,0,0,0.25);
+      position: relative;
+    }
+
+    .tennis-jar {
+      position: absolute;
+      top: -46px;
+      left: 18px;
+      width: 34px;
+      height: 46px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 2px solid rgba(255,255,255,0.8);
+      border-radius: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      padding: 2px;
+      gap: 2px;
+    }
+    .t-ball {
+      width: 12px;
+      height: 12px;
+      background: #ccff00;
+      border-radius: 50%;
+      border: 1px solid #99bf00;
+    }
+
+    .red-car {
+      position: absolute;
+      top: -28px;
+      left: 74px;
+      width: 64px;
+      height: 28px;
+    }
+    .car-cabin {
+      position: absolute;
+      top: 0;
+      left: 14px;
+      width: 34px;
+      height: 13px;
+      background: #c92a2a;
+      border-radius: 8px 10px 0 0;
+    }
+    .car-cabin::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 5px;
+      width: 24px;
+      height: 8px;
+      background: #a5d8ff;
+      border-radius: 4px 6px 0 0;
+    }
+    .car-body {
+      position: absolute;
+      top: 11px;
+      left: 0;
+      width: 64px;
+      height: 12px;
+      background: linear-gradient(180deg, #e03131, #a61e1e);
+      border-radius: 6px 8px 3px 3px;
+    }
+    .car-wheel-l, .car-wheel-r {
+      position: absolute;
+      bottom: 0;
+      width: 13px;
+      height: 13px;
+      background: #1c1c1c;
+      border: 3px solid #ced4da;
+      border-radius: 50%;
+    }
+    .car-wheel-l { left: 9px; }
+    .car-wheel-r { right: 9px; }
+
+    .pretzel-jar {
+      position: absolute;
+      top: -48px;
+      left: 162px;
+      width: 40px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 6px 6px 8px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      padding: 6px 3px 2px;
+      gap: 2px;
+    }
+    .pretzel-jar::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 3px;
+      width: 30px;
+      height: 6px;
+      background: #8c2d25;
+      border-radius: 3px 3px 0 0;
+    }
+    .pretzel-piece {
+      width: 13px;
+      height: 10px;
+      border: 3px solid #9c5221;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .ice-cream-cup {
+      position: absolute;
+      top: -46px;
+      left: 38px;
+      width: 44px;
+      height: 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .scoop-caramel {
+      position: absolute;
+      top: 4px;
+      left: 3px;
+      width: 21px;
+      height: 20px;
+      background: radial-gradient(circle at 35% 30%, #d99b52, #b5722a);
+      border-radius: 50%;
+      box-shadow: inset 0 -3px 5px rgba(90, 50, 15, 0.35);
+      z-index: 2;
+    }
+    .scoop-pastel-yellow {
+      position: absolute;
+      top: 2px;
+      right: 3px;
+      width: 21px;
+      height: 20px;
+      background: radial-gradient(circle at 35% 30%, #fff6bd, #f5e284);
+      border-radius: 50%;
+      box-shadow: inset 0 -3px 5px rgba(180, 150, 40, 0.25);
+      z-index: 1;
+    }
+    .cup-base {
+      width: 34px;
+      height: 25px;
+      background: repeating-linear-gradient(90deg, #fff 0px, #fff 4px, #f2a2a8 4px, #f2a2a8 8px);
+      clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+      border-top: 3px solid #e6d8c5;
+      z-index: 3;
+    }
+
+    .ballet-hang {
+      position: absolute;
+      top: 245px;
+      left: 590px;
+      width: 75px;
+      height: 110px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .ballet-peg {
+      width: 65px;
+      height: 10px;
+      background: var(--wood-walnut);
+      border-radius: 3px;
+    }
+    .ballet-ribbons {
+      width: 22px;
+      height: 36px;
+      border-left: 3px solid #e8b5b8;
+      border-right: 3px solid #e8b5b8;
+    }
+    .ballet-shoes {
+      display: flex;
+      gap: 6px;
+    }
+    .pointe-shoe {
+      width: 22px;
+      height: 54px;
+      background: linear-gradient(180deg, #f5c6c9, #dfa0a5);
+      border-radius: 10px 10px 6px 6px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .couple-frame {
+      position: absolute;
+      width: 145px;
+      height: 185px;
+      background: linear-gradient(135deg, #6b442a, #422817);
+      padding: 10px;
+      border-radius: 4px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.28);
+      z-index: 4;
+    }
+    .couple-mat {
+      width: 100%;
+      height: 100%;
+      background: #f5efe6;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .couple-mat img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .couple-placeholder {
+      text-align: center;
+      color: #6b5846;
+      font-size: 11px;
+      line-height: 1.35;
+      padding: 6px;
+    }
+
+    .right-bookcase {
+      position: absolute;
+      bottom: 88px;
+      right: 45px;
+      width: 230px;
+      height: 155px;
+      background: var(--wood-walnut);
+      border: 8px solid var(--wood-dark);
+      border-radius: 4px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 8px;
+      z-index: 5;
+    }
+    .book-cubby {
+      background: #2b1a0e;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      padding: 4px;
+    }
+    .book-spine {
+      flex: 1;
+      border-radius: 2px 2px 0 0;
+      box-shadow: inset -2px 0 4px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease, filter 0.2s ease;
+      cursor: pointer;
+    }
+    .book-spine:hover {
+      transform: translateY(-8px);
+      filter: brightness(1.15);
+    }
+
+    /* =========================================
+       PERSPECTIVA 4: VER TV (PARED FRENTE A LA CAMA)
+       ========================================= */
+    .scene-4 {
+      background: linear-gradient(180deg, #27292b 0%, #1e2022 100%);
+    }
+
+    .tv-top-couple-frame {
+      position: absolute;
+      top: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 210px;
+      height: 135px;
+      background: linear-gradient(135deg, #b88c4a, #785522);
+      padding: 9px;
+      border-radius: 4px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.55);
+      z-index: 4;
+    }
+
+    .tv-side-poster {
+      position: absolute;
+      top: 185px;
+      width: 130px;
+      height: 185px;
+      background: #141414;
+      padding: 7px;
+      border: 2px solid #090909;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.6);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tv-side-poster.left { left: 145px; }
+    .tv-side-poster.right { right: 145px; }
+    .tv-side-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .poster-slot-empty {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #343a40, #212529);
+      color: #ced4da;
+      font-size: 11px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      line-height: 1.4;
+    }
+
+    /* Televisor con escena de película (assets/escena_tv.jpg) */
+    .tv-unit {
+      position: absolute;
+      bottom: 223px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 195px;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tv-screen {
+      width: 340px;
+      height: 180px;
+      background: radial-gradient(circle at 50% 45%, #2b3a55 0%, #141a26 100%);
+      border: 7px solid #121212;
+      border-radius: 8px;
+      box-shadow: 0 0 45px rgba(120, 175, 255, 0.25), 0 12px 24px rgba(0,0,0,0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .tv-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .tv-screen-fallback {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .tv-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255,255,255,0.12) 0%, transparent 45%);
+      pointer-events: none;
+    }
+    .tv-legs {
+      width: 220px;
+      height: 15px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .tv-leg {
+      width: 8px;
+      height: 15px;
+      background: #1c1c1c;
+    }
+    .tv-leg.l { transform: rotate(22deg); }
+    .tv-leg.r { transform: rotate(-22deg); }
+
+    .tv-credenza {
+      position: absolute;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 580px;
+      height: 135px;
+      background: linear-gradient(180deg, var(--wood-walnut), var(--wood-dark));
+      border-radius: 6px;
+      border-top: 8px solid var(--wood-light);
+      box-shadow: 0 16px 28px rgba(0,0,0,0.55);
+      display: flex;
+      justify-content: space-between;
+      padding: 14px;
+      z-index: 5;
+    }
+
+    /* CONTROLES DE NAVEGACIÓN ENTRE PERSPECTIVAS */
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(20, 20, 20, 0.65);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 30;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-arrow:hover {
+      background: rgba(20, 20, 20, 0.9);
+      transform: translateY(-50%) scale(1.08);
+    }
+    .nav-prev { left: 16px; }
+    .nav-next { right: 16px; }
+
+    .perspective-bar {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      background: #22201e;
+      padding: 6px 10px;
+      border-radius: 30px;
+      border: 1px solid #383430;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .p-btn {
+      background: transparent;
+      color: #aaa;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .p-btn.active {
+      background: #e8e0d5;
+      color: #1c1a18;
+    }
+
+    /* MODAL ESTÁNDAR Y MODO CARTA */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      backdrop-filter: blur(5px);
+      padding: 16px;
+    }
+    .modal-card {
+      background: #faf6f0;
+      color: #222;
+      width: 440px;
+      max-width: 94%;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+      animation: pop 0.25s ease;
+      text-align: center;
+    }
+    .modal-card.letter-mode {
+      width: 640px;
+      padding: 34px 38px;
+      background: linear-gradient(180deg, #fcf9f2 0%, #f5ede0 100%);
+      border: 2px solid #dfd2be;
+    }
+    .modal-card.letter-mode h2 {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      color: #5c1d18;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e2d5c1;
+      padding-bottom: 12px;
+    }
+    .modal-card.letter-mode p {
+      font-family: Georgia, serif;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: #2e261f;
+      text-align: justify;
+      margin-bottom: 8px;
+    }
+    @keyframes pop {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #555;
+    }
+    .modal-cover {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 0 auto 14px;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.25);
+      display: none;
+    }
+    .modal-cover.poster-ratio {
+      width: 150px;
+      height: 215px;
+    }
+    .modal-cover.tv-ratio {
+      width: 280px;
+      height: 158px;
+    }
+    .modal-card h2 { font-size: 20px; margin-bottom: 6px; }
+    .modal-card p { font-size: 14px; color: #555; line-height: 1.5; margin-bottom: 16px; }
+    .spotify-btn {
+      display: inline-block;
+      background: #1DB954;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* =========================================
+       MODAL LIBRO / ÁLBUM DE FOTOS (6 PÁGINAS x 6 FOTOS)
+       ========================================= */
+    .album-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 13, 12, 0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 120;
+      backdrop-filter: blur(6px);
+    }
+
+    .album-book {
+      width: 840px;
+      max-width: 95vw;
+      background: #f5efe6;
+      color: #2b241d;
+      border-radius: 14px;
+      border: 8px solid #6e231d;
+      box-shadow: 0 30px 65px rgba(0, 0, 0, 0.75), inset 0 0 35px rgba(139, 108, 72, 0.25);
+      padding: 22px 28px;
+      position: relative;
+      animation: pop 0.28s ease;
+    }
+
+    .album-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #dfd3c3;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .album-header h2 {
+      font-family: Georgia, serif;
+      font-size: 21px;
+      color: #5c1d18;
+    }
+
+    .album-subtitle {
+      font-size: 12px;
+      color: #7d6d5c;
+      margin-top: 2px;
+    }
+
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      min-height: 370px;
+    }
+
+    .polaroid-card {
+      background: #fff;
+      padding: 9px 9px 20px 9px;
+      border-radius: 4px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.14);
+      border: 1px solid #e6ddd0;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .polaroid-card:nth-child(even) { transform: rotate(1deg); }
+    .polaroid-card:nth-child(odd) { transform: rotate(-1deg); }
+
+    .polaroid-card:hover {
+      transform: scale(1.05) rotate(0deg);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+      z-index: 5;
+    }
+
+    .polaroid-photo-wrap {
+      width: 100%;
+      height: 125px;
+      background: #ebe4d8;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .polaroid-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-placeholder {
+      font-size: 11px;
+      color: #8c7b68;
+      text-align: center;
+      padding: 8px;
+      line-height: 1.3;
+    }
+
+    .polaroid-caption {
+      margin-top: 7px;
+      font-family: Georgia, serif;
+      font-size: 12px;
+      color: #4a3f35;
+      font-style: italic;
+    }
+
+    .album-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 2px solid #dfd3c3;
+    }
+
+    .page-btn {
+      background: #6e231d;
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background: #8c2d25;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .page-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .page-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #bba993;
+      background: #ede5d8;
+      color: #5c4b3b;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page-dot.active {
+      background: #6e231d;
+      color: #fff;
+      border-color: #6e231d;
+    }
+
+    /* LIGHTBOX */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .lightbox-img {
+      max-width: 88vw;
+      max-height: 78vh;
+      border: 10px solid #fff;
+      border-bottom-width: 34px;
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      color: #f5efe6;
+      font-family: Georgia, serif;
+      font-size: 16px;
+      margin-top: 14px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="viewport">
+    <!-- Flechas de navegación -->
+    <button class="nav-arrow nav-prev" onclick="changePerspective(-1)">‹</button>
+    <button class="nav-arrow nav-next" onclick="changePerspective(1)">›</button>
+
+    <div class="perspectives-track" id="track">
+
+      <!-- =====================================
+           PERSPECTIVA 1: CAMA, CINE Y CUADRO DE ROMEO
+           ===================================== -->
+      <div class="scene scene-1">
+        <div class="akari-lamp">
+          <div class="akari-cord"></div>
+          <div class="akari-shade"></div>
+        </div>
+
+        <div class="movie-posters-group">
+          <div class="cinema-frame interactive" onclick="openModal('🎬 Nuestra Favorita', '', '', 'assets/Nuestrapelicula.jpg', 'poster')">
+            <img src="assets/Nuestrapelicula.jpg" alt="Nuestra película favorita" />
+          </div>
+
+          <div class="cinema-frame interactive" onclick="openModal('🎬 Tu Favorita', '', '', 'assets/supeliculafav.jpg', 'poster')">
+            <img src="assets/supeliculafav.jpg" alt="Tu película favorita" />
+          </div>
+
+          <div class="cinema-frame interactive" onclick="openModal('🎬 Mi Favorita', '', '', 'assets/mipeliculafavorita.jpg', 'poster')">
+            <img src="assets/mipeliculafavorita.jpg" alt="Mi película favorita" />
+          </div>
+        </div>
+
+        <div class="bed-shelf">
+          <div class="shelf-plant"></div>
+        </div>
+
+        <div class="bed-container">
+          <div class="bed-headboard"></div>
+          <div class="pillows-row">
+            <div class="pillow-lg"></div>
+            <div class="pillow-lg"></div>
+          </div>
+          <div class="pillow-accent"></div>
+
+          <!-- Teddy bear y Oso Perezoso en la mitad de la cama -->
+          <div class="plushies-duo interactive" onclick="openModal('🧸 Nuestros Peluches', '')">
+            <div class="teddy-bear" title="Teddy Bear">
+              <div class="teddy-head">
+                <div class="teddy-ear-l"></div>
+                <div class="teddy-ear-r"></div>
+                <div class="teddy-eye-l"></div>
+                <div class="teddy-eye-r"></div>
+                <div class="teddy-snout"></div>
+              </div>
+              <div class="teddy-body">
+                <div class="teddy-bow"></div>
+              </div>
+            </div>
+
+            <div class="sloth-plush" title="Oso Perezoso">
+              <div class="sloth-head">
+                <div class="sloth-face">
+                  <div class="sloth-patch-l"></div>
+                  <div class="sloth-patch-r"></div>
+                  <div class="sloth-nose"></div>
+                </div>
+              </div>
+              <div class="sloth-body">
+                <div class="sloth-arm-l"></div>
+                <div class="sloth-arm-r"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="duvet-fold"></div>
+          <div class="duvet-navy"></div>
+          <div class="bed-platform"></div>
+        </div>
+
+        <div class="nightstand">
+          <div class="mushroom-lamp">
+            <div class="mushroom-cap"></div>
+            <div class="mushroom-stem"></div>
+          </div>
+        </div>
+
+        <div class="pug-frame interactive" onclick="openModal('🐶 Romeo', '')">
+          <div class="pug-canvas">
+            <div class="pug-head">
+              <div class="pug-ear-l"></div>
+              <div class="pug-ear-r"></div>
+              <div class="pug-eye-l"></div>
+              <div class="pug-eye-r"></div>
+              <div class="pug-muzzle">
+                <div class="pug-nose"></div>
+              </div>
+            </div>
+            <div class="pug-tag">Romeo</div>
+          </div>
+        </div>
+
+        <div class="wood-floor"></div>
+        <div class="persian-rug"></div>
+      </div>
+
+      <!-- =====================================
+           PERSPECTIVA 2: VINILOS, TOCADISCOS Y BANDAS SONORAS
+           ===================================== -->
+      <div class="scene scene-2">
+        <div class="soundtrack-rack">
+          <div class="soundtrack-item interactive" onclick="openModal('🎼 Banda Sonora #1', '', 'https://open.spotify.com', 'assets/soundtrack1.jpg', 'square')">
+            <img src="assets/soundtrack1.jpg" alt="Soundtrack 1" />
+          </div>
+          <div class="soundtrack-item interactive" onclick="openModal('🎼 Banda Sonora #2', '', 'https://open.spotify.com', 'assets/soundtrack2.jpg', 'square')">
+            <img src="assets/soundtrack2.jpg" alt="Soundtrack 2" />
+          </div>
+          <div class="soundtrack-item interactive" onclick="openModal('🎼 Banda Sonora #3', '', 'https://open.spotify.com', 'assets/soundtrack3.jpg', 'square')">
+            <img src="assets/soundtrack3.jpg" alt="Soundtrack 3" />
+          </div>
+          <div class="soundtrack-item interactive" onclick="openModal('🎼 Banda Sonora #4', '', 'https://open.spotify.com', 'assets/soundtrack4.jpg', 'square')">
+            <img src="assets/soundtrack4.jpg" alt="Soundtrack 4" />
+          </div>
+        </div>
+
+        <div class="vinyl-wall">
+          <!-- Fila 1: Discos de nuestras canciones favoritas (CON descripción) -->
+          <div class="vinyl-shelf-row">
+            <div class="album-sleeve interactive" onclick="openModal('🎵 Vinilo #1', 'Haz clic abajo para escucharlo en Spotify.', 'https://open.spotify.com/intl-es/album/0nM8pby34jgWunNBmoWXxl', 'assets/Vinilo1.jpg.jpg', 'square')">
+              <img src="assets/Vinilo1.jpg.jpg" alt="Vinilo 1" />
+            </div>
+            <div class="album-sleeve interactive" onclick="openModal('🎵 Vinilo #2', 'Haz clic abajo para escucharlo en Spotify.', 'https://open.spotify.com/intl-es/album/7a8QhNYgKmcaulK82zQjR5', 'assets/vinilo2.jpg', 'square')">
+              <img src="assets/vinilo2.jpg" alt="Vinilo 2" />
+            </div>
+            <div class="album-sleeve interactive" onclick="openModal('🎵 Vinilo #3', 'Haz clic abajo para escucharlo en Spotify.', 'https://open.spotify.com/intl-es/album/6bE9tPrOzoWDfLt6A9JLtK', 'assets/vinilo3.jpg', 'square')">
+              <img src="assets/vinilo3.jpg" alt="Vinilo 3" />
+            </div>
+            <div class="album-sleeve interactive" onclick="openModal('🎵 Vinilo #4', 'Haz clic abajo para escucharlo en Spotify.', 'https://open.spotify.com/intl-es/album/6bE9tPrOzoWDfLt6A9JLtK', 'assets/vinilo4.jpg', 'square')">
+              <img src="assets/vinilo4.jpg" alt="Vinilo 4" />
+            </div>
+          </div>
+
+          <!-- Fila 2: Discos de nuestras canciones favoritas (CON descripción) -->
+          <div class="vinyl-shelf-row">
+            <div class="album-sleeve interactive" onclick="openModal('🎵 Vinilo #5', 'Haz clic abajo para escucharlo en Spotify.', 'https://open.spotify.com/intl-es/album/1VW1MFNstaJuygaoTPkdCk', 'assets/vinilo5.jpg', 'square')">
+              <img src="assets/vinilo5.jpg" alt="Vinilo 5" />
+            </div>
+            <div class="album-sleeve interactive" onclick="openModal('🎵 Vinilo #6', 'Haz clic abajo para escucharlo en Spotify.', 'https://open.spotify.com/intl-es/album/0DMDbZtZT028siJ0GEdLrQ', 'assets/vinilo6.jpg', 'square')">
+              <img src="assets/vinilo6.jpg" alt="Vinilo 6" />
+            </div>
+            <div class="album-sleeve interactive" onclick="openModal('🎵 Vinilo #7', 'Haz clic abajo para escucharlo en Spotify.', 'https://open.spotify.com/intl-es/album/5FjFRlo7diqzHNpVz5wJCt', 'assets/vinilo7.jpg', 'square')">
+              <img src="assets/vinilo7.jpg" alt="Vinilo 7" />
+            </div>
+            <div class="album-sleeve interactive" onclick="openModal('🎵 Vinilo #8', 'Haz clic abajo para escucharlo en Spotify.', 'https://open.spotify.com/intl-es/album/3i67sGIVw8EBlgfSRv3Lj2', 'assets/vinilo8.jpg', 'square')">
+              <img src="assets/vinilo8.jpg" alt="Vinilo 8" />
+            </div>
+          </div>
+        </div>
+
+        <div class="tennis-wall-decor interactive" onclick="openModal('🎾 Tenis', '')">
+          <div class="racket racket-1">
+            <div class="racket-head"></div>
+            <div class="racket-handle"></div>
+          </div>
+          <div class="racket racket-2">
+            <div class="racket-head"></div>
+            <div class="racket-handle"></div>
+          </div>
+        </div>
+
+        <div class="credenza">
+          <div class="turntable interactive" onclick="openModal('🎶 Nuestra Playlist', 'Dale play a nuestra playlist especial de estos 6 meses en Spotify.', 'https://open.spotify.com/playlist/3bUdTytiYYZKwHyz54cuMz')">
+            <div class="turntable-platter"></div>
+            <div class="turntable-arm"></div>
+          </div>
+
+          <div class="brass-lamp">
+            <div class="brass-dome"></div>
+            <div class="brass-pole"></div>
+          </div>
+
+          <div class="credenza-slats"></div>
+          <div class="credenza-center">
+            <span class="spine" style="background:#d9cfc1;"></span>
+            <span class="spine" style="background:#8c2d25;"></span>
+            <span class="spine" style="background:#24344d;"></span>
+            <span class="spine" style="background:#c99a45;"></span>
+            <span class="spine" style="background:#e8e0d5;"></span>
+            <span class="spine" style="background:#4f6d7a;"></span>
+            <span class="spine" style="background:#b56547;"></span>
+          </div>
+          <div class="credenza-slats"></div>
+        </div>
+
+        <div class="wood-floor"></div>
+        <div class="persian-rug"></div>
+      </div>
+
+      <!-- =====================================
+           PERSPECTIVA 3: ESCRITORIO, BALLET, TENIS Y CUADROS
+           ===================================== -->
+      <div class="scene scene-3">
+        <div class="tall-window"></div>
+
+        <div class="study-desk">
+          <div class="desk-album interactive" title="Abrir nuestro álbum de fotos" onclick="openPhotoAlbum()"></div>
+
+          <!-- iMac con la carta de 6 meses -->
+          <div class="imac interactive" onclick="openLetter()">
+            <span style="font-size:11px; color:#f5d08a; font-weight:700;">♥ 06 MESES ♥</span>
+            <span style="font-size:9px; color:#ccc; margin-top:4px;">Haz clic para leer</span>
+          </div>
+          <div class="imac-stand"></div>
+
+          <div class="study-top"></div>
+          <div class="study-leg" style="left:22px;"></div>
+          <div class="study-leg" style="right:22px;"></div>
+        </div>
+
+        <div class="corner-shelves">
+          <!-- Repisa superior -->
+          <div class="c-shelf">
+            <div class="tennis-jar interactive" onclick="openModal('🎾 Pelotas de Tenis', '')">
+              <div class="t-ball"></div>
+              <div class="t-ball"></div>
+              <div class="t-ball"></div>
+              <div class="t-ball"></div>
+            </div>
+
+            <div class="red-car interactive" onclick="openModal('🚗 Carro Rojo', '')">
+              <div class="car-cabin"></div>
+              <div class="car-body"></div>
+              <div class="car-wheel-l"></div>
+              <div class="car-wheel-r"></div>
+            </div>
+
+            <div class="pretzel-jar interactive" onclick="openModal('🥨 Tarro de Pretzels', '')">
+              <div class="pretzel-piece"></div>
+              <div class="pretzel-piece"></div>
+              <div class="pretzel-piece"></div>
+              <div class="pretzel-piece"></div>
+            </div>
+          </div>
+
+          <!-- Repisa inferior -->
+          <div class="c-shelf">
+            <div class="ice-cream-cup interactive" onclick="openModal('🍨 Helado Especial', '')">
+              <div class="scoop-caramel"></div>
+              <div class="scoop-pastel-yellow"></div>
+              <div class="cup-base"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zapatillas de Ballet colgadas -->
+        <div class="ballet-hang interactive" onclick="openModal('🩰 Zapatillas de Ballet', '')">
+          <div class="ballet-peg"></div>
+          <div class="ballet-ribbons"></div>
+          <div class="ballet-shoes">
+            <div class="pointe-shoe"></div>
+            <div class="pointe-shoe"></div>
+          </div>
+        </div>
+
+        <!-- Cuadro de nosotros al lado de Romeo (assets/nosotros1.jpg) -->
+        <div class="couple-frame interactive" style="top:135px; right:215px;" onclick="openModal('❤️ Nosotros', '', '', 'assets/nosotros1.jpg', 'poster')">
+          <div class="couple-mat">
+            <img src="assets/nosotros1.jpg" alt="Nosotros" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="couple-placeholder" style="display:none;">
+              ❤️<br><strong>Foto de Nosotros</strong><br><span style="font-size:9px;">assets/nosotros1.jpg</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cuadro de Romeo -->
+        <div class="pug-frame interactive" style="top:130px; right:42px;" onclick="openModal('🐶 Romeo', '')">
+          <div class="pug-canvas">
+            <div class="pug-head">
+              <div class="pug-ear-l"></div>
+              <div class="pug-ear-r"></div>
+              <div class="pug-eye-l"></div>
+              <div class="pug-eye-r"></div>
+              <div class="pug-muzzle">
+                <div class="pug-nose"></div>
+              </div>
+            </div>
+            <div class="pug-tag">Romeo</div>
+          </div>
+        </div>
+
+        <!-- Libros -->
+        <div class="right-bookcase">
+          <div class="book-cubby">
+            <span class="book-spine" title="El murmullo de las abejas" style="background:#c99a45; height:80%;" onclick="openModal('📖 El murmullo de las abejas', '', '', 'assets/libro1.jpg', 'poster')"></span>
+            <span class="book-spine" title="The Hunger Games" style="background:#8c2d25; height:90%;" onclick="openModal('📖 The Hunger Games', '', '', 'assets/libro2.jpg', 'poster')"></span>
+            <span class="book-spine" title="Noches blancas" style="background:#e8e0d5; height:75%;" onclick="openModal('📖 Noches blancas', '', '', 'assets/libro3.jpg', 'poster')"></span>
+            <span class="book-spine" title="El retrato de Dorian Gray" style="background:#24344d; height:85%;" onclick="openModal('📖 El retrato de Dorian Gray', '', '', 'assets/libro4.jpg', 'poster')"></span>
+          </div>
+          <div class="book-cubby">
+            <span class="book-spine" title="Ana de las Tejas Verdes" style="background:#4f6d7a; height:88%;" onclick="openModal('📖 Ana de las Tejas Verdes', '', '', 'assets/libro5.jpg', 'poster')"></span>
+            <span class="book-spine" title="Mitología griega" style="background:#d9cfc1; height:78%;" onclick="openModal('📖 Mitología griega', '', '', 'assets/libro6.jpg', 'poster')"></span>
+            <span class="book-spine" title="Rayuela" style="background:#b56547; height:84%;" onclick="openModal('📖 Rayuela', '', '', 'assets/libro7.jpg', 'poster')"></span>
+          </div>
+        </div>
+
+        <div class="wood-floor"></div>
+      </div>
+
+      <!-- =====================================
+           PERSPECTIVA 4: VER TV (PARED FRENTE A LA CAMA)
+           ===================================== -->
+      <div class="scene scene-4">
+        <div class="tv-top-couple-frame interactive" onclick="openModal('❤️ Nosotros', '', '', 'assets/nosotros2.jpg', 'square')">
+          <div class="couple-mat">
+            <img src="assets/nosotros2.jpg" alt="Foto de nosotros sobre TV" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="couple-placeholder" style="display:none;">
+              ❤️ <strong>Nosotros</strong><br><span style="font-size:9px;">assets/nosotros2.jpg</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tv-side-poster left interactive" onclick="openModal('🎬 Póster de Película I', '', '', 'assets/poster_tv1.jpg', 'poster')">
+          <img src="assets/poster_tv1.jpg" alt="Póster TV 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="poster-slot-empty" style="display:none;">
+            🎬<br><strong>Póster 1</strong><br><span style="font-size:9px; opacity:0.75;">assets/poster_tv1.jpg</span>
+          </div>
+        </div>
+
+        <div class="tv-side-poster right interactive" onclick="openModal('🎬 Póster de Película II', '', '', 'assets/poster_tv2.jpg', 'poster')">
+          <img src="assets/poster_tv2.jpg" alt="Póster TV 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="poster-slot-empty" style="display:none;">
+            🎬<br><strong>Póster 2</strong><br><span style="font-size:9px; opacity:0.75;">assets/poster_tv2.jpg</span>
+          </div>
+        </div>
+
+        <div class="tv-unit interactive" onclick="openModal('📺 Noche de Película', '', '', 'assets/escena_tv.jpg', 'tv')">
+          <div class="tv-screen">
+            <img src="assets/escena_tv.jpg" alt="Escena en el televisor" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="tv-screen-fallback" style="display:none;">
+              <span style="font-size:12px; letter-spacing:2px; color:#ffd996; font-weight:700;">▶ NOCHE DE CINE</span>
+              <span style="font-size:10px; color:#cbd5e1; margin-top:6px;">assets/escena_tv.jpg</span>
+            </div>
+          </div>
+          <div class="tv-legs">
+            <div class="tv-leg l"></div>
+            <div class="tv-leg r"></div>
+          </div>
+        </div>
+
+        <div class="tv-credenza">
+          <div class="credenza-slats"></div>
+          <div class="credenza-center">
+            <span class="spine" style="background:#d9cfc1;"></span>
+            <span class="spine" style="background:#8c2d25;"></span>
+            <span class="spine" style="background:#24344d;"></span>
+            <span class="spine" style="background:#c99a45;"></span>
+            <span class="spine" style="background:#e8e0d5;"></span>
+            <span class="spine" style="background:#4f6d7a;"></span>
+            <span class="spine" style="background:#b56547;"></span>
+          </div>
+          <div class="credenza-slats"></div>
+        </div>
+
+        <div class="wood-floor"></div>
+        <div class="persian-rug"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Barra selectora de perspectivas -->
+  <div class="perspective-bar">
+    <button class="p-btn active" onclick="goToPerspective(0)">1. Cama y Cine</button>
+    <button class="p-btn" onclick="goToPerspective(1)">2. Vinilos y Tocadiscos</button>
+    <button class="p-btn" onclick="goToPerspective(2)">3. Escritorio, Ballet y Tenis</button>
+    <button class="p-btn" onclick="goToPerspective(3)">4. Ver TV</button>
+  </div>
+
+  <!-- Ventana Modal Estándar / Carta -->
+  <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal-card" id="modal-card">
+      <button class="close-btn" onclick="forceClose()">×</button>
+      <img id="modal-cover" class="modal-cover" src="" alt="Portada" />
+      <h2 id="modal-title">Título</h2>
+      <p id="modal-desc"></p>
+      <div id="modal-extra"></div>
+    </div>
+  </div>
+
+  <!-- Ventana Modal del Álbum de Fotos (6 páginas x 6 fotos = 36 fotos) -->
+  <div class="album-overlay" id="album-modal" onclick="closeAlbumOverlay(event)">
+    <div class="album-book">
+      <div class="album-header">
+        <div>
+          <h2 id="album-page-title">📸 Nuestro Álbum — Mes 1</h2>
+          <div class="album-subtitle" id="album-page-sub">Página 1 de 6 • Haz clic en cualquier foto para ampliarla</div>
+        </div>
+        <button class="close-btn" style="position:static;" onclick="closePhotoAlbum()">×</button>
+      </div>
+
+      <div class="album-grid" id="album-grid"></div>
+
+      <div class="album-footer">
+        <button class="page-btn" id="prev-page-btn" onclick="changeAlbumPage(-1)">← Página anterior</button>
+        <div class="page-dots" id="album-dots"></div>
+        <button class="page-btn" id="next-page-btn" onclick="changeAlbumPage(1)">Página siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visor Grande (Lightbox) -->
+  <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Foto ampliada" />
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script>
+    let currentIdx = 0;
+    const totalPerspectives = 4;
+    const track = document.getElementById('track');
+    const buttons = document.querySelectorAll('.p-btn');
+
+    function goToPerspective(index) {
+      currentIdx = index;
+      track.style.transform = `translateX(-${index * 25}%)`;
+      buttons.forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+    }
+
+    function changePerspective(dir) {
+      let next = currentIdx + dir;
+      if (next < 0) next = totalPerspectives - 1;
+      if (next >= totalPerspectives) next = 0;
+      goToPerspective(next);
+    }
+
+    // Modal estándar y carta
+    const modal = document.getElementById('modal');
+    const modalCard = document.getElementById('modal-card');
+    const titleEl = document.getElementById('modal-title');
+    const descEl = document.getElementById('modal-desc');
+    const extraEl = document.getElementById('modal-extra');
+    const coverEl = document.getElementById('modal-cover');
+
+    function openModal(title, desc = '', spotifyUrl = '', imgSrc = '', ratio = 'square') {
+      modalCard.classList.remove('letter-mode');
+      titleEl.textContent = title;
+
+      if (desc) {
+        descEl.textContent = desc;
+        descEl.style.display = 'block';
+      } else {
+        descEl.textContent = '';
+        descEl.style.display = 'none';
+      }
+
+      coverEl.classList.remove('poster-ratio', 'tv-ratio');
+      if (imgSrc) {
+        coverEl.src = imgSrc;
+        coverEl.style.display = 'block';
+        if (ratio === 'poster') coverEl.classList.add('poster-ratio');
+        if (ratio === 'tv') coverEl.classList.add('tv-ratio');
+        coverEl.onerror = () => { coverEl.style.display = 'none'; };
+      } else {
+        coverEl.style.display = 'none';
+      }
+
+      if (spotifyUrl) {
+        extraEl.innerHTML = `<a href="${spotifyUrl}" target="_blank" class="spotify-btn">Abrir en Spotify ↗</a>`;
+      } else {
+        extraEl.innerHTML = "";
+      }
+      modal.style.display = 'flex';
+    }
+
+    function openLetter() {
+      modalCard.classList.add('letter-mode');
+      coverEl.style.display = 'none';
+      extraEl.innerHTML = '';
+      titleEl.textContent = '💌 Felices 6 Meses, Mi Amor';
+      descEl.textContent = '6 meses. La mitad del tan ansiado aniversario, pero no deja el sabor de ser solo la mitad de año, sino que deja la felicidad de haberlos cumplidos. No se si soy una persona demasiado nostálgica, pero cada vez que veo mensajes antiguos, fotos, audios, no puedo evitar emocionarme al verlas, no porque quiero vivir ese momento por sobre nuestra actualidad o ciertamente nuestro futuro, sino que esos momentos son los que poco a poco nos ha traído a lo que somos ahora. Genuinamente me cambiaste la vida, me cambiaste mis pensamientos, mis deseos, y en momentos de manera “Graciosa” me pregunto qué fue lo que hice o que paso para que terminara aquí, pensamiento que solo me saca una sonrisa y me hace estar eternamente agradecido de por vida, porque, aunque tengo parte de ese porque, se genuinamente que, sin ti, no hubiese sido posible todo esto. Estoy feliz por ese crecimiento que hemos tenido, feliz porque hemos madurado, porque nos hemos entendido, y porque también no lo hemos hecho, pero de eso se trata, aun en ese no entendimiento amar decidir estar con la otra persona, quiero darte mil gracias por estos 6 meses maravillosos, donde siento que viví mas que en esos 17 años antes de conocerte, bendito 11 de octubre, pude conocer a la mujer más increíble, perfecta y hermosa del planeta, la amo igual que el primer día, con la constante de que la amo mas que ayer, y menos que mañana, siempre hay una razón para hacerlo más. Latín mafia dice “Amarte hasta que duela”, esa condicionalidad la rechazo, la biblia dice que el amor es sufrido, por lo tanto, también duele, pero con la tranquilidad de que es la decisión correcta, seguir amándote sin frenos, como estos 6 meses, hasta el resto de nuestros días, felices 6 meses mi amor.';
+      descEl.style.display = 'block';
+      modal.style.display = 'flex';
+    }
+
+    function closeModal(e) {
+      if (e.target === modal) modal.style.display = 'none';
+    }
+
+    function forceClose() {
+      modal.style.display = 'none';
+    }
+
+    /* =========================================
+       LÓGICA DEL ÁLBUM DE FOTOS (6 PÁGINAS x 6 FOTOS)
+       ========================================= */
+    const albumModal = document.getElementById('album-modal');
+    const albumGrid = document.getElementById('album-grid');
+    const albumPageTitle = document.getElementById('album-page-title');
+    const albumPageSub = document.getElementById('album-page-sub');
+    const albumDots = document.getElementById('album-dots');
+    const prevPageBtn = document.getElementById('prev-page-btn');
+    const nextPageBtn = document.getElementById('next-page-btn');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    let currentAlbumPage = 1;
+    const totalAlbumPages = 6;
+    const photosPerPage = 6;
+
+    const pageTitles = [
+      "Mes 1 — Donde empezó todo",
+      "Mes 2 — Nuestras primeras aventuras",
+      "Mes 3 — Momentos favoritos",
+      "Mes 4 — Risas y recuerdos",
+      "Mes 5 — Cada día más juntos",
+      "Mes 6 — Felices 6 meses, mi amor"
+    ];
+
+    function openPhotoAlbum() {
+      currentAlbumPage = 1;
+      renderAlbumPage();
+      albumModal.style.display = 'flex';
+    }
+
+    function closePhotoAlbum() {
+      albumModal.style.display = 'none';
+    }
+
+    function closeAlbumOverlay(e) {
+      if (e.target === albumModal) closePhotoAlbum();
+    }
+
+    function changeAlbumPage(dir) {
+      const next = currentAlbumPage + dir;
+      if (next >= 1 && next <= totalAlbumPages) {
+        currentAlbumPage = next;
+        renderAlbumPage();
+      }
+    }
+
+    function goToAlbumPage(pageNum) {
+      currentAlbumPage = pageNum;
+      renderAlbumPage();
+    }
+
+    function renderAlbumPage() {
+      albumPageTitle.textContent = `📸 ${pageTitles[currentAlbumPage - 1]}`;
+      albumPageSub.textContent = `Página ${currentAlbumPage} de ${totalAlbumPages} • Haz clic en cualquier foto para verla en grande`;
+
+      const startPhoto = (currentAlbumPage - 1) * photosPerPage + 1;
+      const endPhoto = startPhoto + photosPerPage - 1;
+
+      albumGrid.innerHTML = '';
+
+      for (let i = startPhoto; i <= endPhoto; i++) {
+        const photoPath = `album/foto${i}.jpg`;
+        const caption = `Recuerdo #${i}`;
+
+        const card = document.createElement('div');
+        card.className = 'polaroid-card';
+        card.onclick = () => openLightbox(photoPath, caption);
+
+        card.innerHTML = `
+          <div class="polaroid-photo-wrap">
+            <img src="${photoPath}" alt="${caption}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="polaroid-placeholder" style="display:none;">
+              Espacio listo para<br><strong>album/foto${i}.jpg</strong>
+            </div>
+          </div>
+          <div class="polaroid-caption">${caption}</div>
+        `;
+
+        albumGrid.appendChild(card);
+      }
+
+      prevPageBtn.disabled = currentAlbumPage === 1;
+      nextPageBtn.disabled = currentAlbumPage === totalAlbumPages;
+
+      albumDots.innerHTML = '';
+      for (let p = 1; p <= totalAlbumPages; p++) {
+        const dot = document.createElement('button');
+        dot.className = 'page-dot' + (p === currentAlbumPage ? ' active' : '');
+        dot.textContent = p;
+        dot.onclick = () => goToAlbumPage(p);
+        albumDots.appendChild(dot);
+      }
+    }
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption;
+      lightbox.style.display = 'flex';
+    }
+
+    function closeLightbox() {
+      lightbox.style.display = 'none';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.style.display === 'flex') {
+        if (e.key === 'Escape') closeLightbox();
+        return;
+      }
+      if (albumModal.style.display === 'flex') {
+        if (e.key === 'ArrowRight') changeAlbumPage(1);
+        if (e.key === 'ArrowLeft') changeAlbumPage(-1);
+        if (e.key === 'Escape') closePhotoAlbum();
+        return;
+      }
+      if (e.key === 'ArrowRight') changePerspective(1);
+      if (e.key === 'ArrowLeft') changePerspective(-1);
+      if (e.key === 'Escape') forceClose();
+    });
+  </script>
+</body>
+</html>
